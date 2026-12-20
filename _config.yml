@@ -1,0 +1,15 @@
+# Override in the Hexo site's _config.plain.yml.
+since:
+intro: ''
+github: ''
+csdn: ''
+license: false
+rewards: false
+
+# Match category and tag names in priority order.
+default_section: 随笔
+sections:
+  诗歌: [诗, 诗歌]
+  音乐: [音乐]
+  随笔: [随笔, 生活]
+  技术: [技术, 编程]

@@ -1,0 +1,95 @@
+# Plain
+
+一款中文 Hexo 主题。首页有一台老电脑、一摞书，还有一只趴在显示器上的橘猫。
+
+<p align="center"><img width="435" src="source/plain/desk.svg" alt="像素书桌与橘猫"></p>
+
+[在线示例](https://kongtianyi.com/) · [下载 v1.0.0](https://github.com/kongtianyi/hexo-theme-plain/releases/tag/v1.0.0)
+
+首页可按分组筛选、展开摘要或随机读一篇。按 `/` 搜索标题、标签和正文，按 Enter 打开第一条结果。文章页支持目录、代码高亮、标签和相邻文章。明暗模式与摘要偏好保存在当前浏览器。
+
+插画、图标、样式和搜索都由本站提供。默认不引入外部字体、统计或评论服务。
+
+## 安装
+
+已用 Hexo 8.1.2 测试，需要 Node.js 20.19 或更高版本。以下命令在 **Hexo 博客根目录** 执行，适用于标准 Hexo 项目。
+
+```sh
+git clone --branch v1.0.0 https://github.com/kongtianyi/hexo-theme-plain.git themes/plain
+npm install hexo-renderer-ejs@^2 hexo-util@^4
+```
+
+也可以下载发布页中的 `hexo-theme-plain-v1.0.0.zip`，解压到 `themes/`。确认文件路径为 `themes/plain/layout/index.ejs`。精简安装的站点还需安装 Hexo 的首页、归档、分类、标签生成器及 Markdown 渲染器。
+
+在博客根目录的 `_config.yml` 里，将原有主题改为 `plain`，保留自己的 `title`、`author`、`url`、`timezone` 和 `permalink`。
+
+```yaml
+theme: plain
+```
+
+```sh
+npx hexo clean
+npx hexo server
+```
+
+打开 [本地博客](http://localhost:4000/)。部署到子目录时，确保站点的 `url` 和 `root` 与实际访问路径一致。
+
+## 站点设置
+
+在博客根目录新建 `_config.plain.yml`，按需覆盖主题默认值。把个人设置留在主题仓库外，升级会方便很多。
+
+```yaml
+since: 2026
+intro: 写程序，写随笔，偶尔写诗。
+github: ''
+csdn: ''
+default_section: 随笔
+sections:
+  诗歌: [诗, 诗歌]
+  音乐: [音乐, 乐评]
+  随笔: [生活, 随笔]
+  技术: [编程, Python, Linux]
+```
+
+- **首页** 显示站点标题和作者名。配置 GitHub、CSDN 或博客根配置中的 `email` 后，才会显示对应链接。
+- **分组** 按上面的顺序匹配分类或标签名称。一篇文章只出现于第一个命中的分组，未匹配的文章归入 `default_section`。这不会改变文章的 Hexo 分类和链接。
+- **导航** 自动识别分类、标签和关于页。按需新建 `source/categories/index.md`、`source/tags/index.md` 和 `source/about/index.md`，分别设置 Front Matter 中的 `type` 为 `categories`、`tags` 和 `about`。例如分类页的内容如下。
+
+```markdown
+---
+title: 分类
+type: categories
+---
+```
+
+### 赞赏与文章版权
+
+默认关闭。需要时把图片放到博客的 `source/image/`，并在 `_config.plain.yml` 设置图片和你为文章选用的许可。单篇文章可以用 `reward: false` 或 `copyright: false` 隐藏对应区域。
+
+```yaml
+rewards:
+  微信: /image/wechat.png
+  支付宝: /image/alipay.png
+license:
+  name: 我的转载说明
+  url: /about/
+```
+
+### 评论和统计
+
+在博客的 `scripts/` 里使用同步 Hexo 过滤器 `plain:post_meta`、`plain:comments` 或 `plain:footer` 接入站点服务。过滤器依次接收已有 HTML 和当前页面，返回完整的 HTML。只拼接可信内容。页面设置 `comments: false` 会跳过评论区域。
+
+### 搜索和隐私
+
+搜索索引 `plain/search.js` 在构建时生成，包含已发布文章的纯文本，首次打开搜索时载入。不要将私密内容放入公开文章，即便正文原本通过前端脚本隐藏。
+
+## 更新
+
+在博客根目录获取标签并检出所需版本。以下命令使用 v1.0.0。
+
+```sh
+git -C themes/plain fetch --tags
+git -C themes/plain switch --detach v1.0.0
+npx hexo clean
+npx hexo generate
+```

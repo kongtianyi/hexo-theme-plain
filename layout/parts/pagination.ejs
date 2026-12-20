@@ -1,0 +1,5 @@
+<% if (page.total > 1) { %>
+  <nav class="pager" aria-label="页码">
+    <%- paginator({prev_text: '←', next_text: '→', mid_size: 1}) %>
+  </nav>
+<% } %>

@@ -1,0 +1,43 @@
+<article class="reading inner" data-section="<%= post_section(page) %>">
+  <header class="post-heading">
+    <div>
+      <h1><%= page.title %></h1>
+      <%- partial('parts/meta', { post: page }) %>
+    </div>
+  </header>
+  <% const contents = toc(page.content, { list_number: false }); %>
+  <% if (contents && (contents.match(/<li/g) || []).length > 1) { %>
+    <details class="toc-panel">
+      <summary>文章目录</summary>
+      <%- contents %>
+    </details>
+  <% } %>
+  <div class="prose"><%- page.content %></div>
+  <footer class="post-end">
+    <div class="post-actions">
+      <div class="hashtags">
+        <% page.tags.forEach(tag => { %><a href="<%= url_for(tag.path) %>"># <%= tag.name %></a><% }); %>
+      </div>
+      <% if (theme.rewards && page.reward !== false) { %>
+        <button id="support" aria-haspopup="dialog">赞赏</button>
+        <dialog id="rewards" aria-label="赞赏">
+          <form method="dialog"><h2>谢谢支持</h2><button aria-label="关闭"><svg><use href="#close"/></svg></button></form>
+          <div>
+            <% Object.entries(theme.rewards).forEach(([name, path]) => { %>
+              <figure><img src="<%= url_for(path) %>" loading="lazy" alt="<%= name %>赞赏码"><figcaption><%= name %></figcaption></figure>
+            <% }); %>
+          </div>
+        </dialog>
+      <% } %>
+    </div>
+    <% if (theme.license && page.copyright !== false) { %>
+      <p class="credit">© <%= config.author %> · 本文采用 <a href="<%= url_for(theme.license.url) %>"><%= theme.license.name %></a> 许可协议。转载请注明出处。</p>
+    <% } %>
+    <nav class="adjacent" aria-label="相邻文章">
+      <% const { prev, next } = plain_neighbors(page); %>
+      <% if (prev) { %><a href="<%= url_for(prev.path) %>" rel="prev"><small>← 上一篇</small><%= prev.title %></a><% } %>
+      <% if (next) { %><a href="<%= url_for(next.path) %>" rel="next"><small>下一篇 →</small><%= next.title %></a><% } %>
+    </nav>
+  </footer>
+  <% if (page.comments !== false) { %><%- plain_slot('comments') %><% } %>
+</article>

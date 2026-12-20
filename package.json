@@ -1,0 +1,20 @@
+{
+  "name": "hexo-theme-plain",
+  "version": "1.0.0",
+  "description": "带像素书桌、全文搜索和深色模式的中文 Hexo 主题",
+  "author": "KTY",
+  "homepage": "https://github.com/kongtianyi/hexo-theme-plain",
+  "repository": "github:kongtianyi/hexo-theme-plain",
+  "keywords": ["hexo", "hexo-theme", "pixel-art"],
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "peerDependencies": {
+    "hexo": "^8.0.0",
+    "hexo-renderer-ejs": "^2.0.0"
+  },
+  "dependencies": {
+    "hexo-util": "^4.0.0"
+  }
+}

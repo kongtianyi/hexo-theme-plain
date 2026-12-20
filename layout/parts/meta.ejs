@@ -1,0 +1,7 @@
+<div class="meta">
+  <time datetime="<%= post.date.toISOString() %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+  <% post.categories.forEach(category => { %>
+    <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+  <% }); %>
+  <%- plain_slot('post_meta') %>
+</div>

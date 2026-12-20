@@ -1,0 +1,50 @@
+<% if (is_home_first_page()) { %>
+  <section class="intro wrap">
+    <div>
+      <h1><%= config.title %></h1>
+      <% if (theme.intro) { %><p><%= theme.intro %></p><% } %>
+      <div class="contacts">
+        <% if (theme.github) { %><a href="<%= theme.github %>" aria-label="GitHub" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg></a><% } %>
+        <% if (config.email) { %><a href="mailto:<%= config.email %>" aria-label="发邮件" title="发邮件"><svg aria-hidden="true"><use href="#mail"/></svg></a><% } %>
+        <% if (site.posts.length) { %><button id="shuffle-post"><svg aria-hidden="true"><use href="#shuffle"/></svg>随机读一篇</button><% } %>
+      </div>
+    </div>
+    <img class="desk" src="<%= url_for('plain/desk.svg') %>" width="435" height="250" alt="橘猫趴在一台老电脑上，旁边放着书和咖啡">
+  </section>
+<% } %>
+<section class="feed wrap" aria-label="文章列表">
+  <% if (!is_home_first_page()) { %><h1 class="sr-only"><%= config.author %>的文章</h1><% } %>
+  <div class="section-head">
+    <% if (is_home_first_page()) {
+      const counts = { 全部: site.posts.length, 随笔: 0, 技术: 0, 诗歌: 0, 音乐: 0 };
+      site.posts.forEach(post => {
+        const name = post_section(post);
+        counts[name] = (counts[name] || 0) + 1;
+      });
+    %>
+      <div class="filters" role="group" aria-label="筛选文章">
+        <% Object.entries(counts).forEach(([name, count]) => { if (count) { %>
+          <button aria-pressed="<%= name === '全部' %>" data-scope="<%= name %>"><%= name %><small><%= count %></small></button>
+        <% }}); %>
+      </div>
+    <% } else { %>
+      <a href="<%= url_for('/') %>">全部文章</a>
+      <span class="muted">第 <%= page.current %> 页</span>
+    <% } %>
+    <button id="excerpts" aria-pressed="false">显示摘要</button>
+  </div>
+  <div class="stories">
+    <% page.posts.forEach(post => { %><%- partial('parts/card', { post }) %><% }); %>
+  </div>
+  <% if (is_home_first_page()) { %>
+    <template id="older">
+      <% const recent = new Set(page.posts.map(p => p.path));
+      site.posts.sort(config.index_generator.order_by).forEach(post => { if (!recent.has(post.path)) { %>
+        <%- partial('parts/card', { post }) %>
+      <% }}); %>
+    </template>
+    <div class="more" hidden><button>更多文章</button></div>
+    <div role="status" class="sr-only status"></div>
+  <% } %>
+  <%- partial('parts/pagination') %>
+</section>

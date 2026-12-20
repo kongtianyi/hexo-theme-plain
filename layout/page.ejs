@@ -1,0 +1,17 @@
+<section class="reading inner">
+  <% if (['categories','tags'].includes(page.type)) {
+       const items = site[page.type].sort('length', -1); %>
+    <header class="inner-title"><h1><%= plain_title() %></h1><span class="muted"><%= items.length %> 个<%= plain_title() %></span></header>
+    <div class="topics">
+      <% items.forEach(item => { %>
+        <a href="<%= url_for(item.path) %>"><%= page.type === 'tags' ? '# ' : '' %><%= item.name %><small><%= item.length %></small></a>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <header class="inner-title">
+      <h1><%= plain_title() %></h1>
+    </header>
+    <div class="prose"><%- page.content %></div>
+  <% } %>
+  <% if (page.comments !== false) { %><%- plain_slot('comments') %><% } %>
+</section>
