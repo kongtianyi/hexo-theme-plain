@@ -11,7 +11,8 @@
     </div>
     <div class="desk">
       <%- plain_desk() %>
-      <button type="button" class="pet-cat" aria-label="摸摸橘猫，让它伸个懒腰" hidden></button>
+      <button type="button" class="pet-cat" aria-label="摸摸橘猫，听它喵一声" hidden></button>
+      <audio class="cat-voice" src="<%= url_for('plain/meow.mp3') %>" preload="auto" hidden></audio>
     </div>
   </section>
   <script src="<%= url_for('plain/desk.js') %>" defer></script>
