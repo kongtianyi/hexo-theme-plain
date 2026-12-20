@@ -9,8 +9,12 @@
         <% if (site.posts.length) { %><button id="shuffle-post"><svg aria-hidden="true"><use href="#shuffle"/></svg>随机读一篇</button><% } %>
       </div>
     </div>
-    <img class="desk" src="<%= url_for('plain/desk.svg') %>" width="435" height="250" alt="橘猫趴在一台老电脑上，旁边放着书和咖啡">
+    <div class="desk">
+      <%- plain_desk() %>
+      <button type="button" class="pet-cat" aria-label="摸摸橘猫，让它伸个懒腰" hidden></button>
+    </div>
   </section>
+  <script src="<%= url_for('plain/desk.js') %>" defer></script>
 <% } %>
 <section class="feed wrap" aria-label="文章列表">
   <% if (!is_home_first_page()) { %><h1 class="sr-only"><%= config.author %>的文章</h1><% } %>

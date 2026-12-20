@@ -1,6 +1,12 @@
 'use strict';
 
 const { stripHTML, unescapeHTML, url_for } = require('hexo-util');
+const fs = require('node:fs');
+const path = require('node:path');
+
+// Inline the local artwork so the cat can react to a click, even in a file:// preview.
+hexo.extend.helper.register('plain_desk', () =>
+  fs.readFileSync(path.join(hexo.theme_dir, 'source/plain/desk.svg'), 'utf8'));
 
 function text(html) {
   return unescapeHTML(stripHTML((html || '').replace(/<br\s*\/?>|<\/(?:p|li|h\d)>/gi, ' ')))
