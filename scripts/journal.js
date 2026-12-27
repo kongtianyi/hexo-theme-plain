@@ -55,7 +55,8 @@ hexo.extend.generator.register('plain-search', function(locals) {
     path: url_for.call(this, post.path, { relative: false }),
     date: post.date.format('YYYY-MM-DD'),
     tags: [...post.categories.map(c => c.name), ...post.tags.map(t => t.name), section(post)].join(' '),
-    text: text(post.content)
+    // Include Markdown image titles before stripping their HTML attributes.
+    text: text(post.content.replace(/<img\b[^>]*?\stitle="([^"]*)"[^>]*>/gi, ' $1 '))
   }));
   return { path: 'plain/search.js', data: 'window.postIndex = ' + JSON.stringify(posts) + ';' };
 });

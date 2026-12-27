@@ -38,20 +38,31 @@
 
   const photos = runs.flatMap(item => item.images);
   const groups = [];
-  function photoButton(image) {
+  function photoTile(image) {
+    const name = image.title.trim();
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'photo';
     button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-label', '查看大图，' + (image.alt || '图片 ' + (photos.indexOf(image) + 1)));
+    button.setAttribute('aria-label', '查看大图，' + (image.alt || name || '图片 ' + (photos.indexOf(image) + 1)));
     button.append(image);
     button.addEventListener('click', () => openPhoto(image));
-    return button;
+    if (!name) return button;
+
+    // Keep the caption outside the zoom button so it remains selectable.
+    const figure = document.createElement('figure');
+    figure.className = 'named-photo';
+    const caption = document.createElement('figcaption');
+    caption.textContent = name;
+    figure.append(button, caption);
+    return figure;
   }
 
   for (const { paragraphs, images } of runs) {
     if (images.length === 1) {
-      paragraphs[0].replaceChildren(photoButton(images[0]));
+      const tile = photoTile(images[0]);
+      if (tile.matches('figure')) paragraphs[0].replaceWith(tile);
+      else paragraphs[0].replaceChildren(tile);
       continue;
     }
     const group = document.createElement('div');
@@ -60,7 +71,7 @@
     const lead = group.previousElementSibling;
     if (lead?.matches('p') && !lead.querySelector('img')) lead.classList.add('photo-lead');
     const tiles = images.map(image => {
-      const tile = photoButton(image);
+      const tile = photoTile(image);
       // Proportional flex widths give every image the same height without cropping.
       // Wait for lazy images in place, without fetching them a second time.
       function measure() {
@@ -130,7 +141,7 @@
     full.alt = image.alt;
     full.src = image.currentSrc || image.src;
     viewer.querySelector('output').textContent = (index + 1) + ' / ' + list.length;
-    viewer.querySelector('p').textContent = image.alt;
+    viewer.querySelector('p').textContent = image.title.trim() || image.alt;
   }
   function openPhoto(image) {
     list = article.classList.contains('groups-only') ? grouped : photos;

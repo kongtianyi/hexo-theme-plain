@@ -33,9 +33,18 @@
 .prose .photo-group { display: grid; grid-template-columns: minmax(0,1fr); }
 .prose .photo-group, .prose .photo-row { gap: 10px; }
 .photo-row { display: flex; align-items: start; }
-.photo-row .photo { flex: var(--ratio, 1) 1 0px; min-width: 0; }
-.photo-row .photo:only-child { flex-grow: 1; }
-.photo-row .photo:not(:only-child) img { width: 100%; aspect-ratio: auto var(--ratio, 1); }
+.photo-row > * { flex: var(--ratio, 1) 1 0px; min-width: 0; }
+.photo-row > :only-child { flex-grow: 1; }
+.photo-row > .named-photo:not(:only-child) .photo { width: 100%; }
+.photo-row > :not(:only-child) img { width: 100%; aspect-ratio: auto var(--ratio, 1); }
+.named-photo figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
 .groups-only .prose > :not(.photo-group, .photo-lead), .groups-only .toc-panel { display: none; }
 .gallery-tools:not([hidden]) ~ .prose, .gallery-tools:not([hidden]) ~ .prose [id] { scroll-margin-top: 58px; }
 
@@ -82,4 +91,5 @@ html:has(.photo-viewer[open]) { overflow: hidden; }
   .gallery-tools [data-columns] { padding: 6px 10px; }
   .gallery-tools i { display: none; }
   .prose .photo-group, .prose .photo-row { gap: 6px; }
+  .named-photo figcaption { margin-top: 6px; font-size: 13px; }
 }
