@@ -4,7 +4,7 @@
 
 <p align="center"><img width="435" src="source/plain/desk.svg" alt="像素书桌与橘猫"></p>
 
-[在线示例](https://kongtianyi.com/) · [下载 v1.0.0](https://github.com/kongtianyi/hexo-theme-plain/releases/tag/v1.0.0)
+[在线示例](https://kongtianyi.com/) · [下载当前主题](https://github.com/kongtianyi/hexo-theme-plain/archive/refs/heads/main.zip) · [历史版本](https://github.com/kongtianyi/hexo-theme-plain/releases)
 
 首页可按分组筛选、展开摘要或随机读一篇。按 `/` 搜索标题、标签和正文，按 Enter 打开第一条结果。文章页支持目录、代码高亮、标签和相邻文章。明暗模式与摘要偏好保存在当前浏览器。
 
@@ -17,11 +17,11 @@
 已用 Hexo 8.1.2 测试，需要 Node.js 20.19 或更高版本。以下命令在 **Hexo 博客根目录** 执行，适用于标准 Hexo 项目。
 
 ```sh
-git clone --branch v1.0.0 https://github.com/kongtianyi/hexo-theme-plain.git themes/plain
+git clone --branch main https://github.com/kongtianyi/hexo-theme-plain.git themes/plain
 npm install hexo-renderer-ejs@^2 hexo-util@^4
 ```
 
-也可以下载发布页中的 `hexo-theme-plain-v1.0.0.zip`，解压到 `themes/`。确认文件路径为 `themes/plain/layout/index.ejs`。精简安装的站点还需安装 Hexo 的首页、归档、分类、标签生成器及 Markdown 渲染器。
+也可以下载当前主题的压缩包，解压到 `themes/`，将解压出的文件夹改名为 `plain`。确认文件路径为 `themes/plain/layout/index.ejs`。精简安装的站点还需安装 Hexo 的首页、归档、分类、标签生成器及 Markdown 渲染器。
 
 在博客根目录的 `_config.yml` 里，将原有主题改为 `plain`，保留自己的 `title`、`author`、`url`、`timezone` 和 `permalink`。
 
@@ -49,12 +49,13 @@ default_section: 随笔
 sections:
   诗歌: [诗, 诗歌]
   音乐: [音乐, 乐评]
-  随笔: [生活, 随笔]
+  随笔: [生活, 随笔, 日记]
   技术: [编程, Python, Linux]
 ```
 
 - **首页** 显示站点标题和作者名。配置 GitHub、CSDN 或博客根配置中的 `email` 后，才会显示对应链接。
 - **分组** 按上面的顺序匹配分类或标签名称。一篇文章只出现于第一个命中的分组，未匹配的文章归入 `default_section`。这不会改变文章的 Hexo 分类和链接。
+- **日记** 给文章加上 `日记` 分类或标签，首页列表和文章页就会显示带书签的像素手账。日记默认归入「随笔」，其他随笔仍用铅笔图标。
 - **导航** 自动识别分类、标签和关于页。按需新建 `source/categories/index.md`、`source/tags/index.md` 和 `source/about/index.md`，分别设置 Front Matter 中的 `type` 为 `categories`、`tags` 和 `about`。例如分类页的内容如下。
 
 ```markdown
@@ -118,11 +119,12 @@ license:
 
 ## 更新
 
-在博客根目录获取标签并检出所需版本。以下命令使用 v1.0.0。
+在博客根目录更新到 `main` 分支的最新版本。通过旧版标签安装的用户也可以使用下面的命令切换到 `main`。
 
 ```sh
-git -C themes/plain fetch --tags
-git -C themes/plain switch --detach v1.0.0
+git -C themes/plain fetch origin
+git -C themes/plain switch main
+git -C themes/plain merge --ff-only origin/main
 npx hexo clean
 npx hexo generate
 ```

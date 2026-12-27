@@ -13,11 +13,15 @@ function text(html) {
     .replace(/\s+/g, ' ').trim();
 }
 
+function matchesTopic(post, names) {
+  const includes = item => names.includes(item.name);
+  return post.tags.some(includes) || post.categories.some(includes);
+}
+
 function section(post) {
   const { sections, default_section } = hexo.theme.config;
   for (const [name, matches] of Object.entries(sections)) {
-    const includes = item => matches.includes(item.name);
-    if (post.tags.some(includes) || post.categories.some(includes)) return name;
+    if (matchesTopic(post, matches)) return name;
   }
   return default_section;
 }
@@ -27,6 +31,7 @@ hexo.extend.helper.register('plain_slot', function (slot) {
 });
 
 hexo.extend.helper.register('post_section', section);
+hexo.extend.helper.register('is_diary', post => matchesTopic(post, ['日记']));
 // Match the homepage order even when two posts share a timestamp.
 hexo.extend.helper.register('plain_neighbors', function(post) {
   const posts = this.site.posts.sort(this.config.index_generator.order_by).toArray();
