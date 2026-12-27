@@ -5,6 +5,8 @@ github: ''
 csdn: ''
 license: false
 rewards: false
+gallery: true
+gallery_single_column: [技术]
 
 # Match category and tag names in priority order.
 default_section: 随笔

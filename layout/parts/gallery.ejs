@@ -1,0 +1,26 @@
+<link rel="stylesheet" href="<%= url_for('plain/gallery.css') %>">
+<div class="gallery-tools"<%- single ? ' data-single' : '' %> hidden>
+  <button type="button" class="gallery-scope">只看图组</button>
+  <div role="group" aria-label="图片每行最多显示几张">
+    <% ['单列', '两列', '三列'].forEach((label, i) => { %>
+      <button type="button" data-columns="<%= i + 1 %>"><i aria-hidden="true"></i><%= label %></button>
+    <% }); %>
+  </div>
+</div>
+<dialog class="photo-viewer" aria-label="查看大图">
+  <header>
+    <output aria-live="polite"></output>
+    <button type="button" aria-label="关闭大图" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  </header>
+  <img alt="">
+  <footer>
+    <button type="button" aria-label="上一张" data-step="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg>
+    </button>
+    <p></p>
+    <button type="button" aria-label="下一张" data-step="1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5L16 12L9 19"/></svg>
+    </button>
+  </footer>
+</dialog>
+<script src="<%= url_for('plain/gallery.js') %>" defer></script>

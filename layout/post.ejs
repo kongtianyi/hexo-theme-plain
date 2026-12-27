@@ -1,4 +1,5 @@
-<article class="reading inner" data-section="<%= post_section(page) %>">
+<% const section = post_section(page); %>
+<article class="reading inner" data-section="<%= section %>">
   <header class="post-heading">
     <div>
       <h1><%= page.title %></h1>
@@ -12,7 +13,12 @@
       <%- contents %>
     </details>
   <% } %>
-  <div class="prose"><%- page.content %></div>
+  <div class="post-body">
+    <% if ((page.gallery ?? theme.gallery) !== false && /<img\b/i.test(page.content)) { %>
+      <%- partial('parts/gallery', { single: theme.gallery_single_column?.includes(section) }) %>
+    <% } %>
+    <div class="prose"><%- page.content %></div>
+  </div>
   <footer class="post-end">
     <div class="post-actions">
       <div class="hashtags">
