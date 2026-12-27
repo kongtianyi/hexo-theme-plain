@@ -1,7 +1,7 @@
 (() => {
   const article = document.currentScript.closest('article');
   const prose = article.querySelector('.prose');
-  const tools = article.querySelector('.gallery-tools');
+  const defaultColumns = document.currentScript.hasAttribute('data-single') ? 1 : null;
   const viewer = article.querySelector('.photo-viewer');
   if (!prose || !viewer.showModal) return;
 
@@ -19,16 +19,28 @@
     return images;
   }
 
+  // A standalone <!-- gallery: 2 --> starts a new run, even between adjacent photos.
   const runs = [];
+  let columns = defaultColumns;
   let run;
-  for (const p of prose.children) {
+  for (const p of prose.childNodes) {
+    if (p.nodeType === Node.COMMENT_NODE) {
+      const marker = p.data.trim().match(/^gallery:\s*([123])$/);
+      if (marker) {
+        columns = Number(marker[1]);
+        run = null;
+      }
+      continue;
+    }
+    if (p.nodeType === Node.TEXT_NODE && !p.textContent.trim()) continue;
     const images = standaloneImages(p);
     if (!images.length) {
       run = null;
+      columns = defaultColumns;
       continue;
     }
     if (!run) {
-      run = { paragraphs: [], images: [] };
+      run = { paragraphs: [], images: [], columns };
       runs.push(run);
     }
     run.paragraphs.push(p);
@@ -37,7 +49,7 @@
   if (!runs.length) return;
 
   const photos = runs.flatMap(item => item.images);
-  const groups = [];
+  const narrow = matchMedia('(max-width: 600px)');
   function photoTile(image) {
     const name = image.title.trim();
     const button = document.createElement('button');
@@ -58,7 +70,7 @@
     return figure;
   }
 
-  for (const { paragraphs, images } of runs) {
+  for (const { paragraphs, images, columns } of runs) {
     if (images.length === 1) {
       const tile = photoTile(images[0]);
       if (tile.matches('figure')) paragraphs[0].replaceWith(tile);
@@ -68,8 +80,6 @@
     const group = document.createElement('div');
     group.className = 'photo-group';
     paragraphs[0].before(group);
-    const lead = group.previousElementSibling;
-    if (lead?.matches('p') && !lead.querySelector('img')) lead.classList.add('photo-lead');
     const tiles = images.map(image => {
       const tile = photoTile(image);
       // Proportional flex widths give every image the same height without cropping.
@@ -84,20 +94,8 @@
       return tile;
     });
     paragraphs.forEach(p => p.remove());
-    groups.push({ group, tiles });
-  }
-
-  const narrow = matchMedia('(max-width: 600px)');
-  const columns = tools.querySelectorAll('[data-columns]');
-  function arrange(count) {
-    // Keep the first visible photo in place when changing columns mid-article.
-    const edge = tools.getBoundingClientRect().bottom;
-    const anchor = photos.find(image => {
-      const rect = image.getBoundingClientRect();
-      return rect.bottom > edge && rect.top < innerHeight;
-    });
-    const before = anchor?.getBoundingClientRect().top;
-    for (const { group, tiles } of groups) {
+    function arrange() {
+      const count = columns ?? (narrow.matches ? 2 : 3);
       const rows = [];
       for (let i = 0; i < tiles.length; i += count) {
         const row = document.createElement('div');
@@ -107,45 +105,22 @@
       }
       group.replaceChildren(...rows);
     }
-    for (const button of columns) {
-      button.setAttribute('aria-pressed', Number(button.dataset.columns) === count);
-    }
-    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - Math.max(edge, before));
-  }
-
-  if (groups.length) {
-    tools.hidden = false;
-    const automatic = () => arrange(tools.hasAttribute('data-single') ? 1 : narrow.matches ? 2 : 3);
-    automatic();
-    narrow.addEventListener('change', automatic);
-    for (const button of columns) {
-      button.addEventListener('click', () => {
-        narrow.removeEventListener('change', automatic);
-        arrange(Number(button.dataset.columns));
-      });
-    }
-    const scope = tools.querySelector('.gallery-scope');
-    scope.addEventListener('click', () => {
-      const only = article.classList.toggle('groups-only');
-      scope.textContent = only ? '看全文' : '只看图组';
-      if (prose.getBoundingClientRect().top < tools.offsetHeight) prose.scrollIntoView();
-    });
+    arrange();
+    if (!columns && tiles.length > 2) narrow.addEventListener('change', arrange);
   }
 
   const full = viewer.querySelector('img');
-  const grouped = photos.filter(image => image.closest('.photo-group'));
-  let list, index;
+  let index;
   function show(position) {
-    index = (position + list.length) % list.length;
-    const image = list[index];
+    index = (position + photos.length) % photos.length;
+    const image = photos[index];
     full.alt = image.alt;
     full.src = image.currentSrc || image.src;
-    viewer.querySelector('output').textContent = (index + 1) + ' / ' + list.length;
+    viewer.querySelector('output').textContent = (index + 1) + ' / ' + photos.length;
     viewer.querySelector('p').textContent = image.title.trim() || image.alt;
   }
   function openPhoto(image) {
-    list = article.classList.contains('groups-only') ? grouped : photos;
-    show(list.indexOf(image));
+    show(photos.indexOf(image));
     viewer.showModal();
   }
   for (const button of viewer.querySelectorAll('[data-step]')) {

@@ -1,12 +1,4 @@
 <link rel="stylesheet" href="<%= url_for('plain/gallery.css') %>">
-<div class="gallery-tools"<%- single ? ' data-single' : '' %> hidden>
-  <button type="button" class="gallery-scope">只看图组</button>
-  <div role="group" aria-label="图片每行最多显示几张">
-    <% ['单列', '两列', '三列'].forEach((label, i) => { %>
-      <button type="button" data-columns="<%= i + 1 %>"><i aria-hidden="true"></i><%= label %></button>
-    <% }); %>
-  </div>
-</div>
 <dialog class="photo-viewer" aria-label="查看大图">
   <header>
     <output aria-live="polite"></output>
@@ -23,4 +15,4 @@
     </button>
   </footer>
 </dialog>
-<script src="<%= url_for('plain/gallery.js') %>" defer></script>
+<script src="<%= url_for('plain/gallery.js') %>"<%- single ? ' data-single' : '' %> defer></script>
