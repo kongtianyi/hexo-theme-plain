@@ -47,15 +47,16 @@ github: ''
 csdn: ''
 default_section: 随笔
 sections:
+  日记: [日记]
   诗歌: [诗, 诗歌]
   音乐: [音乐, 乐评]
-  随笔: [生活, 随笔, 日记]
+  随笔: [生活, 随笔]
   技术: [编程, Python, Linux]
 ```
 
 - **首页** 显示站点标题和作者名。配置 GitHub、CSDN 或博客根配置中的 `email` 后，才会显示对应链接。
 - **分组** 按上面的顺序匹配分类或标签名称。一篇文章只出现于第一个命中的分组，未匹配的文章归入 `default_section`。这不会改变文章的 Hexo 分类和链接。
-- **日记** 给文章加上 `日记` 分类或标签，首页列表和文章页就会显示带书签的像素手账。日记默认归入「随笔」，其他随笔仍用铅笔图标。
+- **日记** 给文章加上 `日记` 分类或标签，首页就会在「全部」后显示独立的「日记」筛选项。日记使用带书签的像素手账图标，不计入「随笔」。
 - **导航** 自动识别分类、标签和关于页。按需新建 `source/categories/index.md`、`source/tags/index.md` 和 `source/about/index.md`，分别设置 Front Matter 中的 `type` 为 `categories`、`tags` 和 `about`。例如分类页的内容如下。
 
 ```markdown

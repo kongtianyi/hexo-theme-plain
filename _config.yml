@@ -11,7 +11,8 @@ gallery_single_column: [技术]
 # Match category and tag names in priority order.
 default_section: 随笔
 sections:
+  日记: [日记]
   诗歌: [诗, 诗歌]
   音乐: [音乐]
-  随笔: [随笔, 生活, 日记]
+  随笔: [随笔, 生活]
   技术: [技术, 编程]

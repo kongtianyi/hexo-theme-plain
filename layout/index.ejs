@@ -21,7 +21,7 @@
   <% if (!is_home_first_page()) { %><h1 class="sr-only"><%= config.author %>的文章</h1><% } %>
   <div class="section-head">
     <% if (is_home_first_page()) {
-      const counts = { 全部: site.posts.length, 随笔: 0, 技术: 0, 诗歌: 0, 音乐: 0 };
+      const counts = { 全部: site.posts.length, 日记: 0, 随笔: 0, 技术: 0, 诗歌: 0, 音乐: 0 };
       site.posts.forEach(post => {
         const name = post_section(post);
         counts[name] = (counts[name] || 0) + 1;

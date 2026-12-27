@@ -1,4 +1,4 @@
-<article class="story" data-section="<%= post_section(post) %>"<%= is_diary(post) ? ' data-diary' : '' %>>
+<article class="story" data-section="<%= post_section(post) %>">
   <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
   <div class="by-topic">
     <% post.categories.forEach(category => { %>

@@ -31,7 +31,6 @@ hexo.extend.helper.register('plain_slot', function (slot) {
 });
 
 hexo.extend.helper.register('post_section', section);
-hexo.extend.helper.register('is_diary', post => matchesTopic(post, ['日记']));
 // Match the homepage order even when two posts share a timestamp.
 hexo.extend.helper.register('plain_neighbors', function(post) {
   const posts = this.site.posts.sort(this.config.index_generator.order_by).toArray();
