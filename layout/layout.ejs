@@ -27,7 +27,7 @@
   <a class="skip" href="#content">跳至正文</a>
   <%- partial('parts/icons') %>
   <header class="topbar wrap">
-    <a class="identity" href="<%= url_for('/') %>" aria-label="<%= config.author %> · <%= config.title %>首页">
+    <a class="identity" href="<%= url_for('/') %>" aria-label="<%= config.author === config.title ? '' : config.author + ' · ' %><%= config.title %>首页">
       <img src="<%= url_for('plain/cat.svg') %>" width="36" height="30" alt="">
       <span><%= config.author %></span>
     </a>
